@@ -1,0 +1,5 @@
+# /etc/default/noaa-wx-recorder — times are the host's local clock (e.g. America/Phoenix)
+NOAA_WX_START=10:55
+NOAA_WX_UNTIL=11:10
+NOAA_WX_ARCHIVE=/mnt/sdr-recordings/noaa-wx
+NOAA_WX_KEEP_WEEKS=26

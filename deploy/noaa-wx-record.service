@@ -1,0 +1,16 @@
+[Unit]
+Description=NOAA Weather Radio weekly recording via OpenWebRX (IQ + audio)
+After=network-online.target openwebrx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# install.sh fills in User/Group from RECORDER_USER. Pick a user that can write the archive
+# (on NFSv3 sec=sys, the UID that owns the export directory).
+User=@RECORDER_USER@
+Group=@RECORDER_USER@
+StateDirectory=noaa-wx
+EnvironmentFile=-/etc/default/noaa-wx-recorder
+ExecStart=/usr/bin/python3 /opt/noaa-wx-recorder/noaa_wx_record.py --start ${NOAA_WX_START} --until ${NOAA_WX_UNTIL} --archive ${NOAA_WX_ARCHIVE} --keep-weeks ${NOAA_WX_KEEP_WEEKS}
+TimeoutStartSec=45min
+Nice=-5

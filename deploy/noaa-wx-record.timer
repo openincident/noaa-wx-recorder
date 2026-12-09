@@ -1,0 +1,12 @@
+[Unit]
+Description=Weekly NOAA Weather Radio recording, Wednesdays 10:55-11:10 local
+
+[Timer]
+# Fires 30 s early so the recorder can take the SDR before the start minute.
+OnCalendar=Wed *-*-* 10:54:30
+AccuracySec=1s
+# A missed Wednesday is not made up later: a late recording is the wrong window.
+Persistent=false
+
+[Install]
+WantedBy=timers.target
